@@ -1,0 +1,235 @@
+---
+// Formulario de contacto. Los mensajes llegan al correo definido en «Datos del sitio»
+// (src/content/sitio/sitio.yml) a través de FormSubmit (https://formsubmit.co), un
+// servicio gratuito que reenvía formularios por correo sin servidor propio.
+// La primera vez que se usa con un correo o un dominio nuevo, FormSubmit envía un
+// correo de activación a esa casilla: hay que confirmarlo una vez.
+import { getEntry } from 'astro:content';
+import { ruta, t, type Idioma } from '../lib/i18n';
+
+interface Props {
+  lang: Idioma;
+}
+const { lang } = Astro.props;
+const sitio = (await getEntry('sitio', 'sitio'))!.data;
+const destino = sitio.correo.trim();
+const accion = `https://formsubmit.co/${destino}`;
+const accionAjax = `https://formsubmit.co/ajax/${destino}`;
+const gracias = new URL(`${ruta(lang, 'contacto')}?enviado=1`, Astro.site).toString();
+const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
+---
+
+<section class="formulario envoltura" aria-labelledby="titulo-formulario">
+  <h2 id="titulo-formulario">{t(lang, 'formTitulo')}</h2>
+  <p class="secundario intro">{t(lang, 'formIntro')}</p>
+
+  <form action={accion} method="POST" data-formulario data-ajax={accionAjax} novalidate>
+    <input type="hidden" name="_subject" value={t(lang, 'formAsunto')} />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_next" value={gracias} />
+    <input type="hidden" name="idioma" value={lang} />
+    <!-- Trampa para robots: las personas no ven este campo. -->
+    <p class="trampa" aria-hidden="true">
+      <label>No llenar <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <div class="campo">
+      <label for="f-nombre">{t(lang, 'formNombre')}</label>
+      <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="campo">
+      <label for="f-correo">{t(lang, 'formCorreo')}</label>
+      <input id="f-correo" name="email" type="email" autocomplete="email" required maxlength="160" />
+    </div>
+    <div class="campo">
+      <label for="f-institucion">{t(lang, 'formInstitucion')} <span class="secundario">({t(lang, 'opcional')})</span></label>
+      <input id="f-institucion" name="institucion" type="text" autocomplete="organization" maxlength="160" />
+    </div>
+    <div class="campo">
+      <label for="f-motivo">{t(lang, 'formMotivo')}</label>
+      <select id="f-motivo" name="motivo">
+        {motivos.map((m) => <option value={t(lang, `motivo_${m}`)}>{t(lang, `motivo_${m}`)}</option>)}
+      </select>
+    </div>
+    <div class="campo ancho">
+      <label for="f-mensaje">{t(lang, 'formMensaje')}</label>
+      <textarea id="f-mensaje" name="mensaje" rows="7" required maxlength="5000"></textarea>
+    </div>
+
+    <div class="enviar ancho">
+      <button type="submit">{t(lang, 'formEnviar')}</button>
+      <p class="estado" role="status" aria-live="polite" data-estado></p>
+    </div>
+    <p class="secundario aviso ancho">{t(lang, 'formAviso')}</p>
+  </form>
+</section>
+
+<script
+  is:inline
+  define:vars={{
+    textos: {
+      enviando: t(lang, 'formEnviando'),
+      ok: t(lang, 'formOk'),
+      error: t(lang, 'formError'),
+      faltan: t(lang, 'formFaltan'),
+    },
+  }}
+>
+  (() => {
+    const form = document.querySelector('[data-formulario]');
+    if (!form) return;
+    const estado = form.querySelector('[data-estado]');
+    const boton = form.querySelector('button[type=submit]');
+    if (new URLSearchParams(location.search).has('enviado')) {
+      estado.textContent = textos.ok;
+      estado.dataset.tipo = 'ok';
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        estado.textContent = textos.faltan;
+        estado.dataset.tipo = 'error';
+        form.querySelector(':invalid')?.focus();
+        return;
+      }
+      const datos = Object.fromEntries(new FormData(form));
+      if (datos._honey) return; // robot
+      delete datos._next;
+      boton.disabled = true;
+      estado.textContent = textos.enviando;
+      estado.dataset.tipo = '';
+      try {
+        const r = await fetch(form.dataset.ajax, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(datos),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+        form.reset();
+        estado.textContent = textos.ok;
+        estado.dataset.tipo = 'ok';
+      } catch (err) {
+        estado.textContent = textos.error;
+        estado.dataset.tipo = 'error';
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .formulario {
+    padding-block: 8px 72px;
+  }
+  .formulario h2 {
+    margin: 0 0 8px;
+  }
+  .intro {
+    max-width: 60ch;
+    margin: 0 0 28px;
+    font-family: var(--sans);
+  }
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+    max-width: 860px;
+  }
+  .ancho {
+    grid-column: 1 / -1;
+  }
+  .campo {
+    display: grid;
+    gap: 6px;
+  }
+  label {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  label .secundario {
+    font-weight: 400;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--hollin);
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 2px;
+    padding: 10px 12px;
+    width: 100%;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 9em;
+    line-height: 1.5;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 1px;
+    border-color: var(--azul);
+  }
+  .enviar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  button {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blanco);
+    background: var(--hollin);
+    border: 0;
+    border-radius: 2px;
+    padding: 12px 22px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--magenta);
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .estado {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+  }
+  .estado[data-tipo='ok'] {
+    color: var(--azul);
+    font-weight: 600;
+  }
+  .estado[data-tipo='error'] {
+    color: var(--magenta);
+    font-weight: 600;
+  }
+  .aviso {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    max-width: 70ch;
+  }
+  .trampa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  @media (max-width: 720px) {
+    form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
