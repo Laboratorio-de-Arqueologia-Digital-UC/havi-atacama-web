@@ -521,10 +521,10 @@ content:
     label: Correo de contacto
     type: string
     required: true
-  - name: formulario_id
-    label: Código del formulario (FormSubmit)
+  - name: formulario_url
+    label: Enlace al formulario de contacto (Google Forms)
     type: string
-    description: Código de 32 caracteres que FormSubmit envía al activar el formulario. Si cambias el correo de contacto, borra este código, envía un mensaje de prueba, activa el formulario desde el nuevo correo y pega aquí el código nuevo.
+    description: En Google Forms, botón Enviar → ícono de enlace → copiar. Debe empezar con https://docs.google.com/forms/ o https://forms.gle/. Si queda vacío, la página Contacto muestra solo el correo.
   - name: financiamiento_es
     label: Frase de financiamiento (español)
     type: rich-text

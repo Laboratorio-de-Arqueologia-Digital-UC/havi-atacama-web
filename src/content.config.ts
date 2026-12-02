@@ -98,9 +98,12 @@ const sitio = defineCollection({
   schema: z.object({
     nombre: texto,
     correo: z.string().email(),
-    formulario_id: z
+    formulario_url: z
       .string()
-      .regex(/^[0-9a-f]{32}$/, 'El código de FormSubmit tiene 32 caracteres (0-9 y a-f)')
+      .url()
+      .refine((u) => /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(u), {
+        message: 'Usa el enlace para compartir de Google Forms (docs.google.com/forms/… o forms.gle/…)',
+      })
       .optional(),
     financiamiento_es: texto,
     financiamiento_en: texto,

@@ -1,264 +1,73 @@
 ---
-// Formulario de contacto. Los mensajes llegan al correo definido en «Datos del sitio»
-// (src/content/sitio/sitio.yml) a través de FormSubmit (https://formsubmit.co), un
-// servicio gratuito que reenvía formularios por correo sin servidor propio.
-// La primera vez que se usa con un correo o un dominio nuevo, FormSubmit envía un
-// correo de activación a esa casilla: hay que confirmarlo una vez.
+// Contacto: enlace a un formulario de Google Forms y correo de respaldo.
+// El enlace se define en «Datos del sitio» (src/content/sitio/sitio.yml, campo formulario_url).
+// Si el campo está vacío, solo se muestra el correo.
 import { getEntry } from 'astro:content';
-import { ruta, t, type Idioma } from '../lib/i18n';
+import { t, type Idioma } from '../lib/i18n';
 
 interface Props {
   lang: Idioma;
 }
 const { lang } = Astro.props;
 const sitio = (await getEntry('sitio', 'sitio'))!.data;
-// Tras activar el formulario, FormSubmit entrega un código que reemplaza al correo
-// (así la dirección no queda en el código de la página).
-const destino = sitio.formulario_id?.trim() || sitio.correo.trim();
-const accion = `https://formsubmit.co/${destino}`;
-const accionAjax = `https://formsubmit.co/ajax/${destino}`;
-const gracias = new URL(`${ruta(lang, 'contacto')}?enviado=1`, Astro.site).toString();
-const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
+const enlace = sitio.formulario_url?.trim();
 ---
 
-<section class="formulario envoltura" aria-labelledby="titulo-formulario">
-  <h2 id="titulo-formulario">{t(lang, 'formTitulo')}</h2>
-  <p class="secundario intro">{t(lang, 'formIntro')}</p>
-
-  <form action={accion} method="POST" data-formulario data-ajax={accionAjax} novalidate>
-    <input type="hidden" name="_subject" value={t(lang, 'formAsunto')} />
-    <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="_next" value={gracias} />
-    <input type="hidden" name="idioma" value={lang} />
-    <!-- Trampa para robots: las personas no ven este campo. -->
-    <p class="trampa" aria-hidden="true">
-      <label>No llenar <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
-    </p>
-
-    <div class="campo">
-      <label for="f-nombre">{t(lang, 'formNombre')}</label>
-      <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" />
-    </div>
-    <div class="campo">
-      <label for="f-correo">{t(lang, 'formCorreo')}</label>
-      <input id="f-correo" name="email" type="email" autocomplete="email" required maxlength="160" />
-    </div>
-    <div class="campo">
-      <label for="f-institucion">{t(lang, 'formInstitucion')} <span class="secundario">({t(lang, 'opcional')})</span></label>
-      <input id="f-institucion" name="institucion" type="text" autocomplete="organization" maxlength="160" />
-    </div>
-    <div class="campo">
-      <label for="f-motivo">{t(lang, 'formMotivo')}</label>
-      <select id="f-motivo" name="motivo">
-        {motivos.map((m) => <option value={t(lang, `motivo_${m}`)}>{t(lang, `motivo_${m}`)}</option>)}
-      </select>
-    </div>
-    <div class="campo ancho">
-      <label for="f-mensaje">{t(lang, 'formMensaje')}</label>
-      <textarea id="f-mensaje" name="mensaje" rows="7" required maxlength="5000"></textarea>
-    </div>
-
-    <div class="enviar ancho">
-      <button type="submit">{t(lang, 'formEnviar')}</button>
-      <p class="estado" role="status" aria-live="polite" data-estado></p>
-    </div>
-    <p class="secundario aviso ancho">{t(lang, 'formAviso')}</p>
-  </form>
+<section class="contacto envoltura" aria-labelledby="titulo-contacto">
+  <h2 id="titulo-contacto">{t(lang, 'formTitulo')}</h2>
+  {
+    enlace && (
+      <>
+        <p class="intro">{t(lang, 'formIntro')}</p>
+        <p>
+          <a class="boton" href={enlace} rel="noopener" target="_blank">
+            {t(lang, 'formAbrir')}
+            <span class="visually-hidden"> ({t(lang, 'nuevaPestana')})</span>
+          </a>
+        </p>
+        <p class="secundario aviso">{t(lang, 'formAviso')}</p>
+      </>
+    )
+  }
+  <p class="correo">
+    {enlace ? t(lang, 'formCorreoAlt') : t(lang, 'formCorreoSolo')}{' '}
+    <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+  </p>
 </section>
 
-<script
-  is:inline
-  define:vars={{
-    textos: {
-      enviando: t(lang, 'formEnviando'),
-      lento: t(lang, 'formLento'),
-      ok: t(lang, 'formOk'),
-      error: t(lang, 'formError'),
-      faltan: t(lang, 'formFaltan'),
-      activar: t(lang, 'formActivar'),
-      detalle: t(lang, 'formDetalle'),
-    },
-  }}
->
-  (() => {
-    const form = document.querySelector('[data-formulario]');
-    if (!form) return;
-    const estado = form.querySelector('[data-estado]');
-    const boton = form.querySelector('button[type=submit]');
-    if (new URLSearchParams(location.search).has('enviado')) {
-      estado.textContent = textos.ok;
-      estado.dataset.tipo = 'ok';
-    }
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) {
-        estado.textContent = textos.faltan;
-        estado.dataset.tipo = 'error';
-        form.querySelector(':invalid')?.focus();
-        return;
-      }
-      const datos = Object.fromEntries(new FormData(form));
-      if (datos._honey) return; // robot
-      delete datos._next;
-      datos._url = location.href; // FormSubmit identifica el sitio por esta dirección
-      boton.disabled = true;
-      estado.textContent = textos.enviando;
-      estado.dataset.tipo = '';
-      // FormSubmit a veces tarda: avisar a los 6 s y cortar a los 90 s.
-      const aviso = setTimeout(() => (estado.textContent = textos.lento), 6000);
-      const corte = new AbortController();
-      const limite = setTimeout(() => corte.abort(), 90000);
-      try {
-        const r = await fetch(form.dataset.ajax, {
-          signal: corte.signal,
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(datos),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') {
-          const motivo = j.message || `HTTP ${r.status}`;
-          console.error('FormSubmit:', r.status, j);
-          // Primer uso: FormSubmit guarda el mensaje y pide activar el formulario por correo.
-          if (/activat/i.test(motivo)) {
-            form.reset();
-            estado.textContent = textos.activar;
-            estado.dataset.tipo = 'aviso';
-            return;
-          }
-          throw new Error(motivo);
-        }
-        form.reset();
-        estado.textContent = textos.ok;
-        estado.dataset.tipo = 'ok';
-      } catch (err) {
-        console.error('FormSubmit:', err);
-        estado.textContent = `${textos.error} ${textos.detalle}: ${err.message || err}`;
-        estado.dataset.tipo = 'error';
-      } finally {
-        clearTimeout(aviso);
-        clearTimeout(limite);
-        boton.disabled = false;
-      }
-    });
-  })();
-</script>
-
 <style>
-  .formulario {
+  .contacto {
     padding-block: 8px 72px;
+    font-family: var(--sans);
   }
-  .formulario h2 {
+  .contacto h2 {
     margin: 0 0 8px;
   }
   .intro {
     max-width: 60ch;
-    margin: 0 0 28px;
-    font-family: var(--sans);
+    margin: 0 0 24px;
+    color: var(--gris);
   }
-  form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 32px;
-    max-width: 860px;
-  }
-  .ancho {
-    grid-column: 1 / -1;
-  }
-  .campo {
-    display: grid;
-    gap: 6px;
-  }
-  label {
-    font-family: var(--sans);
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  label .secundario {
-    font-weight: 400;
-  }
-  input,
-  select,
-  textarea {
-    font: inherit;
-    font-family: var(--sans);
-    font-size: 1rem;
-    color: var(--hollin);
-    background: var(--blanco);
-    border: 1px solid var(--linea);
-    border-radius: 2px;
-    padding: 10px 12px;
-    width: 100%;
-  }
-  textarea {
-    resize: vertical;
-    min-height: 9em;
-    line-height: 1.5;
-  }
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline: 2px solid var(--azul);
-    outline-offset: 1px;
-    border-color: var(--azul);
-  }
-  .enviar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 20px;
-  }
-  button {
-    font-family: var(--sans);
+  .boton {
+    display: inline-block;
     font-weight: 700;
     font-size: 1rem;
     color: var(--blanco);
     background: var(--hollin);
-    border: 0;
     border-radius: 2px;
     padding: 12px 22px;
-    cursor: pointer;
+    text-decoration: none;
   }
-  button:hover {
+  .boton:hover {
     background: var(--magenta);
-  }
-  button:disabled {
-    opacity: 0.6;
-    cursor: progress;
-  }
-  .estado {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: 0.95rem;
-  }
-  .estado[data-tipo='ok'] {
-    color: var(--azul);
-    font-weight: 600;
-  }
-  .estado[data-tipo='aviso'] {
-    color: var(--hollin);
-    font-weight: 600;
-  }
-  .estado[data-tipo='error'] {
-    color: var(--magenta);
-    font-weight: 600;
+    color: var(--blanco);
   }
   .aviso {
-    margin: 0;
-    font-family: var(--sans);
+    margin: 12px 0 0;
     font-size: 0.85rem;
     max-width: 70ch;
   }
-  .trampa {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  @media (max-width: 720px) {
-    form {
-      grid-template-columns: 1fr;
-    }
+  .correo {
+    margin: 28px 0 0;
   }
 </style>
