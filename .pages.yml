@@ -521,6 +521,7 @@ content:
     label: Correo de contacto
     type: string
     required: true
+    description: No se muestra en el sitio mientras exista el enlace al formulario; solo se usa si ese enlace queda vacío.
   - name: formulario_url
     label: Enlace al formulario de contacto (Google Forms)
     type: string

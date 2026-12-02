@@ -29,10 +29,13 @@ const enlace = sitio.formulario_url?.trim();
       </>
     )
   }
-  <p class="correo">
-    {enlace ? t(lang, 'formCorreoAlt') : t(lang, 'formCorreoSolo')}{' '}
-    <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
-  </p>
+  {
+    !enlace && (
+      <p class="correo">
+        {t(lang, 'formCorreoSolo')} <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+      </p>
+    )
+  }
 </section>
 
 <style>

@@ -107,7 +107,18 @@ const rutaOtro = ruta(otro, equivalente ?? (paginas.find((p) => p.clave === actu
       <div class="envoltura pie-texto">
         <p set:html={mdInline(lang === 'es' ? sitio.financiamiento_es : sitio.financiamiento_en)} />
         <p>
-          {t(lang, 'contacto')}: <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+          {
+            sitio.formulario_url ? (
+              <a href={sitio.formulario_url} rel="noopener" target="_blank">
+                {t(lang, 'formPie')}
+                <span class="visually-hidden"> ({t(lang, 'nuevaPestana')})</span>
+              </a>
+            ) : (
+              <>
+                {t(lang, 'contacto')}: <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+              </>
+            )
+          }
         </p>
       </div>
     </footer>
