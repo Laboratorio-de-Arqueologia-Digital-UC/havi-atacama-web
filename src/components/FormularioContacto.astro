@@ -69,6 +69,7 @@ const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
   define:vars={{
     textos: {
       enviando: t(lang, 'formEnviando'),
+      lento: t(lang, 'formLento'),
       ok: t(lang, 'formOk'),
       error: t(lang, 'formError'),
       faltan: t(lang, 'formFaltan'),
@@ -101,8 +102,13 @@ const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
       boton.disabled = true;
       estado.textContent = textos.enviando;
       estado.dataset.tipo = '';
+      // FormSubmit a veces tarda: avisar a los 6 s y cortar a los 90 s.
+      const aviso = setTimeout(() => (estado.textContent = textos.lento), 6000);
+      const corte = new AbortController();
+      const limite = setTimeout(() => corte.abort(), 90000);
       try {
         const r = await fetch(form.dataset.ajax, {
+          signal: corte.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(datos),
@@ -128,6 +134,8 @@ const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
         estado.textContent = `${textos.error} ${textos.detalle}: ${err.message || err}`;
         estado.dataset.tipo = 'error';
       } finally {
+        clearTimeout(aviso);
+        clearTimeout(limite);
         boton.disabled = false;
       }
     });
