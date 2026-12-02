@@ -20,10 +20,12 @@ El contenido se edita desde el navegador con [Pages CMS](https://app.pagescms.or
 
 Algunas reglas:
 
-- **Imágenes:** súbelas en JPG, con un máximo de unos 3000 px de lado. El sitio genera versiones livianas automáticamente. Cada imagen necesita su descripción para lectores de pantalla y su crédito.
+- **Enlaces y formato:** todos los campos de texto (bajadas, resúmenes, pies de foto, descripciones, cuerpos) aceptan negritas, cursivas y enlaces con la barra del editor. Cuando el texto mencione una norma, un estándar, un programa o una herramienta (por ejemplo, los principios FAIR o Zenodo), enlázalo a su fuente oficial. Los enlaces a otros sitios se marcan con una flecha pequeña.
+- **Imágenes:** súbelas en JPG, con un máximo de unos 3000 px de lado. El sitio genera versiones livianas automáticamente. Cada imagen necesita su crédito y su **texto alternativo**: una frase que describa lo que se ve, para personas que usan lector de pantalla. En las fotos del equipo, si se deja vacío, se usa «Retrato de» y el nombre. Si falta el texto alternativo de una imagen, la compilación falla.
+- **Portada de idioma:** la dirección raíz del sitio muestra una portada para elegir español o inglés. El navegador recuerda la elección (también la que se hace con el selector de idioma del menú) y en la siguiente visita entra directo. Para volver a ver la portada, agrega `?idioma` a la dirección.
 - **Mapas y modelos 3D:** en «Mapas y modelos 3D incrustados», elige ArcGIS o Sketchfab y pega el enlace público. Solo se aceptan enlaces `https` de arcgis.com o sketchfab.com. El mapa debe estar compartido como público en ArcGIS Online y mostrar las ubicaciones con el nivel de detalle que defina el inventario.
 - **Borradores:** una noticia marcada como «Borrador» no se publica.
-- **Si falta un campo obligatorio,** la compilación falla y el sitio publicado no cambia. El error aparece en la pestaña *Actions* del repositorio.
+- **Si falta un campo obligatorio** o una imagen queda sin texto alternativo, la compilación falla y el sitio publicado no cambia. El error aparece en la pestaña *Actions* del repositorio.
 
 ## Estructura
 

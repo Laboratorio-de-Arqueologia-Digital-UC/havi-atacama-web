@@ -9,7 +9,7 @@ cuerpo_es: |
 
   ## Modelo de similitud entre soportes
 
-  Un modelo contrastivo parte de una red preentrenada (DINOv2 o CLIP) y aprende de pares de motivos: los que comparten tipo en soportes distintos se acercan, y los que solo comparten la categoría amplia se separan. Un ciclo de aprendizaje activo dirige la anotación hacia los casos donde el modelo duda.
+  Un modelo contrastivo parte de una red preentrenada ([DINOv2](https://github.com/facebookresearch/dinov2) o [CLIP](https://openai.com/index/clip/)) y aprende de pares de motivos: los que comparten tipo en soportes distintos se acercan, y los que solo comparten la categoría amplia se separan. Un ciclo de aprendizaje activo dirige la anotación hacia los casos donde el modelo duda.
 
   ## Interpretabilidad evaluada con arqueólogos
 
@@ -29,7 +29,7 @@ cuerpo_en: |
 
   ## Cross-media similarity model
 
-  A contrastive model starts from a pretrained backbone (DINOv2 or CLIP) and learns from pairs of motifs: those that share a type across different media are pulled together, while those that only share a broad category are pushed apart. An active learning loop directs annotation towards the cases where the model is most uncertain.
+  A contrastive model starts from a pretrained backbone ([DINOv2](https://github.com/facebookresearch/dinov2) or [CLIP](https://openai.com/index/clip/)) and learns from pairs of motifs: those that share a type across different media are pulled together, while those that only share a broad category are pushed apart. An active learning loop directs annotation towards the cases where the model is most uncertain.
 
   ## Interpretability evaluated with archaeologists
 

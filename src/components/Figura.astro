@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { mdInline } from '../lib/markdown';
 
 interface Props {
   src: ImageMetadata;
@@ -29,7 +30,7 @@ const { src, alt, etiqueta, texto, credito, proporcion, posicion = 'center', anc
   {
     (etiqueta || texto || credito) && (
       <figcaption class="pie">
-        {etiqueta && <strong>{etiqueta}.</strong>} {texto} {credito && <span class="secundario">{credito}</span>}
+        {etiqueta && <strong>{etiqueta}.</strong>} {texto && <Fragment set:html={mdInline(texto)} />} {credito && <span class="secundario">{credito}</span>}
       </figcaption>
     )
   }

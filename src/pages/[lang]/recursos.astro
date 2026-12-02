@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PaginaGenerica from '../../components/PaginaGenerica.astro';
 import { campo, fecha, t, type Idioma } from '../../lib/i18n';
+import { md } from '../../lib/markdown';
 import { rutasIdioma } from '../../lib/rutas';
 
 export const getStaticPaths = rutasIdioma;
@@ -25,7 +26,7 @@ const recursos = (await getCollection('recursos')).sort((a, b) => b.data.fecha.v
                   {t(lang, r.data.tipo)} · {fecha(r.data.fecha, lang)}
                 </p>
                 <h2>{r.data.enlace ? <a href={r.data.enlace}>{campo(r.data, 'titulo', lang)}</a> : campo(r.data, 'titulo', lang)}</h2>
-                {campo(r.data, 'descripcion', lang) && <p>{campo(r.data, 'descripcion', lang)}</p>}
+                {campo(r.data, 'descripcion', lang) && <div class="prosa" set:html={md(campo(r.data, 'descripcion', lang))} />}
               </li>
             ))}
           </ul>

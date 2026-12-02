@@ -12,8 +12,10 @@ descripcion_en: |
   The team will build a knowledge base and visual analysis framework designed to compare motifs across these heterogeneous media. Through this framework, the team will generate new evidence on prehispanic exchange networks and social interaction patterns while advancing interpretable AI methods validated on heterogeneous, real-world data.
 realce_natural: ../../assets/media/rupestre_natural.jpg
 realce_dstretch: ../../assets/media/rupestre_dstretch.jpg
-realce_alt_es: Panel de arte rupestre con camélidos pintados, en fotografía natural y realzado con DStretch
-realce_alt_en: Rock art panel with painted camelids, as a natural photograph and enhanced with DStretch
+realce_alt_es: Panel de arte rupestre con camélidos pintados en rojo oscuro, una figura dentro de un círculo y trazos ondulados, en fotografía natural
+realce_alt_en: Rock art panel with camelids painted in dark red, a figure inside a circle and wavy lines, as a natural photograph
+realce_dstretch_alt_es: El mismo panel realzado con DStretch; los camélidos y las figuras resaltan en magenta sobre la roca, y aparecen trazos naranjos casi invisibles a simple vista
+realce_dstretch_alt_en: The same panel enhanced with DStretch; the camelids and figures stand out in magenta against the rock, and orange strokes barely visible to the naked eye appear
 realce_credito: Adrián Oyaneder (UTA)
 soportes:
 - nombre_es: Arte rupestre

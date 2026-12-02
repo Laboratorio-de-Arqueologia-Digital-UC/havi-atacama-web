@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { campo, fecha, ruta, t, type Idioma } from '../lib/i18n';
+import { mdInline } from '../lib/markdown';
 
 interface Props {
   lang: Idioma;
@@ -17,7 +18,7 @@ const { lang, avances } = Astro.props;
       {avances.map((a) => (
         <li>
           {a.data.imagen && (
-            <Image src={a.data.imagen} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 320px" format="webp" class="miniatura" />
+            <Image src={a.data.imagen} alt={campo(a.data, 'imagen_alt', lang)} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 320px" format="webp" class="miniatura" />
           )}
           <div>
             <p class="sans secundario num fecha">
@@ -26,7 +27,7 @@ const { lang, avances } = Astro.props;
             <h3>
               <a href={ruta(lang, 'avances', a.id)}>{campo(a.data, 'titulo', lang)}</a>
             </h3>
-            <p>{campo(a.data, 'resumen', lang)}</p>
+            <p set:html={mdInline(campo(a.data, 'resumen', lang))} />
           </div>
         </li>
       ))}

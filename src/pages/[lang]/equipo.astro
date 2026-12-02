@@ -3,7 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Encabezado from '../../components/Encabezado.astro';
-import { campo, t, type Idioma } from '../../lib/i18n';
+import { altFoto, campo, t, type Idioma } from '../../lib/i18n';
 import { md } from '../../lib/markdown';
 import { rutasIdioma } from '../../lib/rutas';
 
@@ -28,7 +28,7 @@ const grupos = [
             const bio = md(campo(p.data, 'bio', lang));
             return (
               <li class="persona">
-                {p.data.foto && <Image src={p.data.foto} alt="" width={g.clave === 'investigacion' ? 128 : 88} densities={[1, 2]} format="webp" class="foto" />}
+                {p.data.foto && <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={g.clave === 'investigacion' ? 128 : 88} densities={[1, 2]} format="webp" class="foto" />}
                 <div>
                   <h3>{p.data.nombre}</h3>
                   <p class="rol sans">

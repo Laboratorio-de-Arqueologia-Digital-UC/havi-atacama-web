@@ -184,3 +184,13 @@ p {
 html {
   scrollbar-color: var(--gris) var(--roca-2);
 }
+
+/* Enlaces a otros sitios: una flecha discreta indica que se sale del sitio. */
+a.externo::after {
+  content: '\2197' / '';
+  display: inline-block;
+  margin-left: 0.12em;
+  font-size: 0.75em;
+  vertical-align: 0.2em;
+  text-decoration: none;
+}

@@ -21,7 +21,7 @@ const ui = {
     idioma: 'Idioma',
     otroIdioma: 'English',
     realce: 'Realce DStretch',
-    realceAyuda: 'Izquierda: fotografía natural. Derecha: realce.',
+    realceAyuda: 'Izquierda: fotografía natural. Derecha: realce con [DStretch](https://dstretch.com/).',
     imagen: 'Imagen',
     cargarMapa: 'Cargar mapa',
     cargarModelo: 'Cargar modelo 3D',
@@ -55,7 +55,7 @@ const ui = {
     idioma: 'Language',
     otroIdioma: 'Español',
     realce: 'DStretch enhancement',
-    realceAyuda: 'Left: natural photograph. Right: enhanced.',
+    realceAyuda: 'Left: natural photograph. Right: enhanced with [DStretch](https://dstretch.com/).',
     imagen: 'Image',
     cargarMapa: 'Load map',
     cargarModelo: 'Load 3D model',
@@ -109,4 +109,11 @@ export function fecha(d: Date, lang: Idioma, opciones: Intl.DateTimeFormatOption
 export function mes(aaaamm: string, lang: Idioma) {
   const [a, m] = aaaamm.split('-').map(Number);
   return fecha(new Date(Date.UTC(a, m - 1, 1)), lang, { month: 'short', year: 'numeric' });
+}
+
+/** Texto alternativo de una foto del equipo: el que se escribió en el editor o, si falta, "Retrato de …". */
+export function altFoto(p: { nombre: string; foto_alt_es?: string; foto_alt_en?: string }, lang: Idioma): string {
+  const escrito = lang === 'es' ? p.foto_alt_es : p.foto_alt_en;
+  if (escrito) return escrito;
+  return lang === 'es' ? `Retrato de ${p.nombre}` : `Portrait of ${p.nombre}`;
 }

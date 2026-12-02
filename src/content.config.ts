@@ -63,6 +63,8 @@ const inicio = defineCollection({
       realce_dstretch: image(),
       realce_alt_es: texto,
       realce_alt_en: texto,
+      realce_dstretch_alt_es: texto,
+      realce_dstretch_alt_en: texto,
       realce_credito: texto,
       soportes: z
         .array(
@@ -115,6 +117,8 @@ const equipo = defineCollection({
       rol_en: texto,
       institucion: opcional,
       foto: image().optional(),
+      foto_alt_es: opcional,
+      foto_alt_en: opcional,
       bio_es: opcional,
       bio_en: opcional,
     }),
@@ -147,6 +151,10 @@ const avances = defineCollection({
       credito: opcional,
       incrustaciones: z.array(incrustacion).optional().default([]),
       borrador: z.boolean().optional().default(false),
+    })
+    .refine((a) => !a.imagen || (a.imagen_alt_es.trim() && a.imagen_alt_en.trim()), {
+      message: 'Si el avance tiene imagen, describe la imagen en español y en inglés (texto alternativo)',
+      path: ['imagen_alt_es'],
     }),
 });
 

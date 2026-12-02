@@ -1,4 +1,6 @@
 ---
+import { mdInline } from '../lib/markdown';
+
 interface Props {
   titulo: string;
   bajada?: string;
@@ -8,7 +10,7 @@ const { titulo, bajada } = Astro.props;
 
 <header class="encabezado envoltura">
   <h1>{titulo}</h1>
-  {bajada && <p class="bajada">{bajada}</p>}
+  {bajada && <p class="bajada" set:html={mdInline(bajada)} />}
 </header>
 
 <style>

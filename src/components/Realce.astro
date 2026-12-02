@@ -1,15 +1,17 @@
 ---
 import { getImage } from 'astro:assets';
 import { t, type Idioma } from '../lib/i18n';
+import { mdInline } from '../lib/markdown';
 
 interface Props {
   lang: Idioma;
   natural: ImageMetadata;
   realzada: ImageMetadata;
   alt: string;
+  altRealzada: string;
   credito: string;
 }
-const { lang, natural, realzada, alt, credito } = Astro.props;
+const { lang, natural, realzada, alt, altRealzada, credito } = Astro.props;
 const anchos = [640, 1024, 1440, 1800];
 const optim = async (src: ImageMetadata) => {
   const versiones = await Promise.all(
@@ -33,8 +35,7 @@ const id = 'realce-' + Math.random().toString(36).slice(2, 8);
       src={b.src}
       srcset={b.srcset}
       sizes="100vw"
-      alt=""
-      aria-hidden="true"
+      alt={altRealzada}
       width={realzada.width}
       height={realzada.height}
       loading="eager"
@@ -44,7 +45,7 @@ const id = 'realce-' + Math.random().toString(36).slice(2, 8);
   <figcaption class="envoltura controles">
     <label for={id}>{t(lang, 'realce')}</label>
     <input id={id} type="range" min="0" max="100" value="55" />
-    <span class="secundario">{t(lang, 'realceAyuda')} {t(lang, 'imagen')}: {credito}</span>
+    <span class="secundario"><Fragment set:html={mdInline(t(lang, 'realceAyuda'))} /> {t(lang, 'imagen')}: {credito}</span>
   </figcaption>
 </figure>
 

@@ -42,11 +42,16 @@ content:
     required: true
   - name: resumen_es
     label: Resumen (una o dos frases) (español)
-    type: text
+    type: rich-text
+    description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+    options:
+      format: markdown
     required: true
   - name: resumen_en
     label: Resumen (una o dos frases) (inglés)
-    type: text
+    type: rich-text
+    options:
+      format: markdown
     required: true
   - name: cuerpo_es
     label: Texto completo (español)
@@ -65,11 +70,13 @@ content:
     options:
       media: imagenes
   - name: imagen_alt_es
-    label: Descripción de la imagen para lectores de pantalla (español)
+    label: Texto alternativo de la imagen (español)
     type: string
+    description: Obligatorio si hay imagen. Describe lo que se ve, para personas que usan lector de pantalla.
   - name: imagen_alt_en
-    label: Descripción de la imagen para lectores de pantalla (inglés)
+    label: Texto alternativo de la imagen (inglés)
     type: string
+    description: Obligatorio si hay imagen. Describe lo que se ve, para personas que usan lector de pantalla.
   - name: credito
     label: Crédito de la imagen
     type: string
@@ -156,6 +163,14 @@ content:
     type: image
     options:
       media: imagenes
+  - name: foto_alt_es
+    label: Texto alternativo de la foto (español)
+    type: string
+    description: Opcional. Si lo dejas vacío, se usa «Retrato de» y el nombre.
+  - name: foto_alt_en
+    label: Texto alternativo de la foto (inglés)
+    type: string
+    description: Opcional. Si lo dejas vacío, se usa «Portrait of» y el nombre.
   - name: bio_es
     label: Biografía (español)
     type: rich-text
@@ -258,10 +273,15 @@ content:
     type: string
   - name: descripcion_es
     label: Descripción (español)
-    type: text
+    type: rich-text
+    description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+    options:
+      format: markdown
   - name: descripcion_en
     label: Descripción (inglés)
-    type: text
+    type: rich-text
+    options:
+      format: markdown
 - name: paginas
   label: Páginas
   type: collection
@@ -286,10 +306,15 @@ content:
     required: true
   - name: bajada_es
     label: Bajada (español)
-    type: text
+    type: rich-text
+    description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+    options:
+      format: markdown
   - name: bajada_en
     label: Bajada (inglés)
-    type: text
+    type: rich-text
+    options:
+      format: markdown
   - name: cuerpo_es
     label: Texto (español)
     type: rich-text
@@ -313,19 +338,24 @@ content:
       options:
         media: imagenes
     - name: alt_es
-      label: Descripción para lectores de pantalla (español)
+      label: Texto alternativo (español)
       type: string
       required: true
     - name: alt_en
-      label: Descripción para lectores de pantalla (inglés)
+      label: Texto alternativo (inglés)
       type: string
       required: true
     - name: pie_es
       label: Pie de foto (español)
-      type: string
+      type: rich-text
+      description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+      options:
+        format: markdown
     - name: pie_en
       label: Pie de foto (inglés)
-      type: string
+      type: rich-text
+      options:
+        format: markdown
     - name: credito
       label: Crédito de la imagen
       type: string
@@ -346,19 +376,29 @@ content:
     required: true
   - name: bajada_es
     label: Bajada (español)
-    type: text
+    type: rich-text
+    description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+    options:
+      format: markdown
     required: true
   - name: bajada_en
     label: Bajada (inglés)
-    type: text
+    type: rich-text
+    options:
+      format: markdown
     required: true
   - name: descripcion_es
     label: Descripción del proyecto (español)
-    type: text
+    type: rich-text
+    description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+    options:
+      format: markdown
     required: true
   - name: descripcion_en
     label: Descripción del proyecto (inglés)
-    type: text
+    type: rich-text
+    options:
+      format: markdown
     required: true
   - name: realce_natural
     label: 'Realce: foto natural'
@@ -374,11 +414,21 @@ content:
     options:
       media: imagenes
   - name: realce_alt_es
-    label: Descripción del realce para lectores de pantalla (español)
+    label: 'Texto alternativo: foto natural (español)'
     type: string
     required: true
+    description: Describe lo que se ve, para personas que usan lector de pantalla.
   - name: realce_alt_en
-    label: Descripción del realce para lectores de pantalla (inglés)
+    label: 'Texto alternativo: foto natural (inglés)'
+    type: string
+    required: true
+  - name: realce_dstretch_alt_es
+    label: 'Texto alternativo: foto con DStretch (español)'
+    type: string
+    required: true
+    description: Qué aparece o resalta con el realce.
+  - name: realce_dstretch_alt_en
+    label: 'Texto alternativo: foto con DStretch (inglés)'
     type: string
     required: true
   - name: realce_credito
@@ -402,11 +452,16 @@ content:
       required: true
     - name: texto_es
       label: Texto (español)
-      type: text
+      type: rich-text
+      description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+      options:
+        format: markdown
       required: true
     - name: texto_en
       label: Texto (inglés)
-      type: text
+      type: rich-text
+      options:
+        format: markdown
       required: true
     - name: imagen
       label: Imagen
@@ -415,11 +470,11 @@ content:
       options:
         media: imagenes
     - name: alt_es
-      label: Descripción para lectores de pantalla (español)
+      label: Texto alternativo (español)
       type: string
       required: true
     - name: alt_en
-      label: Descripción para lectores de pantalla (inglés)
+      label: Texto alternativo (inglés)
       type: string
       required: true
     - name: credito
@@ -441,11 +496,16 @@ content:
       required: true
     - name: texto_es
       label: Texto (español)
-      type: text
+      type: rich-text
+      description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+      options:
+        format: markdown
       required: true
     - name: texto_en
       label: Texto (inglés)
-      type: text
+      type: rich-text
+      options:
+        format: markdown
       required: true
 - name: sitio
   label: Datos del sitio (contacto y créditos)
@@ -463,11 +523,16 @@ content:
     required: true
   - name: financiamiento_es
     label: Frase de financiamiento (español)
-    type: text
+    type: rich-text
+    description: Puedes usar negritas, cursivas y enlaces (botón de cadena).
+    options:
+      format: markdown
     required: true
   - name: financiamiento_en
     label: Frase de financiamiento (inglés)
-    type: text
+    type: rich-text
+    options:
+      format: markdown
     required: true
   - name: instituciones
     label: Instituciones (logos del pie)

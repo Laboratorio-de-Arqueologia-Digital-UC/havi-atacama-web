@@ -5,7 +5,8 @@ import Base from '../../layouts/Base.astro';
 import Realce from '../../components/Realce.astro';
 import Figura from '../../components/Figura.astro';
 import ListaAvances from '../../components/ListaAvances.astro';
-import { campo, ruta, t, type Idioma } from '../../lib/i18n';
+import { altFoto, campo, ruta, t, type Idioma } from '../../lib/i18n';
+import { md, mdInline } from '../../lib/markdown';
 import { rutasIdioma } from '../../lib/rutas';
 
 export const getStaticPaths = rutasIdioma;
@@ -22,13 +23,13 @@ const proporciones = ['4/3', '1/1', '3/4'];
 <Base lang={lang} titulo={campo(d, 'titulo', lang)} descripcion={campo(d, 'bajada', lang)} actual="inicio">
   <section class="envoltura intro">
     <h1>{campo(d, 'titulo', lang)}</h1>
-    <p class="bajada">{campo(d, 'bajada', lang)}</p>
+    <p class="bajada" set:html={mdInline(campo(d, 'bajada', lang))} />
   </section>
 
-  <Realce lang={lang} natural={d.realce_natural} realzada={d.realce_dstretch} alt={campo(d, 'realce_alt', lang)} credito={d.realce_credito} />
+  <Realce lang={lang} natural={d.realce_natural} realzada={d.realce_dstretch} alt={campo(d, 'realce_alt', lang)} altRealzada={campo(d, 'realce_dstretch_alt', lang)} credito={d.realce_credito} />
 
   <section class="envoltura seccion">
-    <p class="prosa descripcion">{campo(d, 'descripcion', lang)}</p>
+    <div class="prosa descripcion" set:html={md(campo(d, 'descripcion', lang))} />
   </section>
 
   <section class="envoltura soportes" aria-labelledby="t-soportes">
@@ -62,7 +63,7 @@ const proporciones = ['4/3', '1/1', '3/4'];
             <li>
               <span class="numero sans" aria-hidden="true">{i + 1}</span>
               <h3>{campo(p, 'titulo', lang)}</h3>
-              <p>{campo(p, 'texto', lang)}</p>
+              <p set:html={mdInline(campo(p, 'texto', lang))} />
             </li>
           ))
         }
@@ -82,7 +83,7 @@ const proporciones = ['4/3', '1/1', '3/4'];
       {
         equipo.map((p) => (
           <li>
-            {p.data.foto && <Image src={p.data.foto} alt="" width={72} densities={[1, 2]} format="webp" class="foto" />}
+            {p.data.foto && <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={72} densities={[1, 2]} format="webp" class="foto" />}
             <p class="sans">
               <strong>{p.data.nombre}</strong>
               <br />

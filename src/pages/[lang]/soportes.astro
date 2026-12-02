@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PaginaGenerica from '../../components/PaginaGenerica.astro';
 import Figura from '../../components/Figura.astro';
 import { campo, type Idioma } from '../../lib/i18n';
+import { mdInline } from '../../lib/markdown';
 import { rutasIdioma } from '../../lib/rutas';
 
 export const getStaticPaths = rutasIdioma;
@@ -21,7 +22,7 @@ const inicio = (await getEntry('inicio', 'inicio'))!.data;
             <article>
               <Figura src={s.imagen} alt={campo(s, 'alt', lang)} credito={s.credito} proporcion="4/3" anchos="(max-width: 900px) 100vw, 33vw" />
               <h2>{campo(s, 'nombre', lang)}</h2>
-              <p>{campo(s, 'texto', lang)}</p>
+              <p set:html={mdInline(campo(s, 'texto', lang))} />
             </article>
           ))
         }

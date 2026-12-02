@@ -4,7 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Figura from '../../../components/Figura.astro';
 import Incrustacion from '../../../components/Incrustacion.astro';
 import { campo, fecha, idiomas, ruta, t, type Idioma } from '../../../lib/i18n';
-import { md } from '../../../lib/markdown';
+import { md, mdInline } from '../../../lib/markdown';
 
 export async function getStaticPaths() {
   const avances = await getCollection('avances', (a) => !a.data.borrador);
@@ -20,7 +20,7 @@ const cuerpo = md(campo(d, 'cuerpo', lang));
   <article class="envoltura nota">
     <p class="sans secundario num fecha"><time datetime={d.fecha.toISOString().slice(0, 10)}>{fecha(d.fecha, lang)}</time></p>
     <h1>{campo(d, 'titulo', lang)}</h1>
-    <p class="bajada resumen">{campo(d, 'resumen', lang)}</p>
+    <p class="bajada resumen" set:html={mdInline(campo(d, 'resumen', lang))} />
     {d.imagen && <Figura src={d.imagen} alt={campo(d, 'imagen_alt', lang)} credito={d.credito} anchos="(max-width: 900px) 100vw, 900px" clase="imagen" eager />}
     {cuerpo && <div class="prosa" set:html={cuerpo} />}
     {d.incrustaciones.map((i) => <Incrustacion lang={lang} tipo={i.tipo} url={i.url} titulo={campo(i, 'titulo', lang)} />)}

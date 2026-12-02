@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Encabezado from '../../components/Encabezado.astro';
 import { campo, mes, t, type Idioma } from '../../lib/i18n';
+import { mdInline } from '../../lib/markdown';
 import { rutasIdioma } from '../../lib/rutas';
 
 export const getStaticPaths = rutasIdioma;
@@ -21,7 +22,7 @@ const hitos = (await getCollection('hitos')).sort((a, b) => a.data.fecha.localeC
             <p class="fecha sans num">{mes(h.data.fecha, lang)}</p>
             <div>
               <p class="estado sans">{t(lang, h.data.estado)}</p>
-              <h2>{campo(h.data, 'titulo', lang)}</h2>
+              <h2 set:html={mdInline(campo(h.data, 'titulo', lang))} />
             </div>
           </li>
         ))
