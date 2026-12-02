@@ -1,7 +1,8 @@
 // Revisión automática del sitio compilado (se ejecuta después de `astro build`).
 // Si encuentra un problema, la compilación falla y el sitio publicado no cambia.
 //
-// 1. Toda imagen <img> debe tener texto alternativo (alt) no vacío.
+// 1. Toda imagen <img> debe tener texto alternativo (alt) no vacío, salvo las
+//    decorativas declaradas como tales (alt="" y aria-hidden="true"), como los íconos de licencia.
 // 2. No debe quedar Markdown sin convertir a la vista, como "[texto](https://…)".
 
 import { readdir, readFile } from 'node:fs/promises';
@@ -28,7 +29,8 @@ for await (const archivo of html(raiz)) {
     imagenes++;
     const alt = etiqueta.match(/\salt=(?:"([^"]*)"|'([^']*)')/i);
     const valor = alt ? (alt[1] ?? alt[2]).trim() : null;
-    if (!valor) {
+    const decorativa = /\saria-hidden="true"|\srole="(presentation|none)"/i.test(etiqueta) && alt && valor === '';
+    if (!valor && !decorativa) {
       const src = etiqueta.match(/\ssrc="([^"]+)"/i)?.[1] ?? '(sin src)';
       problemas.push(`${donde}: imagen sin texto alternativo: ${src}`);
     }

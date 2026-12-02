@@ -5,6 +5,7 @@ import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { mdInline, textoPlano } from '../lib/markdown';
+import Licencia from '../components/Licencia.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const destino = { es: `${base}/es/`, en: `${base}/en/` };
@@ -87,6 +88,8 @@ const descripcion = `${textoPlano(inicio.bajada_es)} / ${textoPlano(inicio.bajad
       <footer class="pie-entrada secundario">
         <p lang="es" set:html={mdInline(sitio.financiamiento_es)} />
         <p lang="en" set:html={mdInline(sitio.financiamiento_en)} />
+        <Licencia lang="es" />
+        <Licencia lang="en" />
         <p lang="es">Imagen / Image: {inicio.realce_credito}</p>
       </footer>
     </main>
@@ -219,8 +222,8 @@ const descripcion = `${textoPlano(inicio.bajada_es)} / ${textoPlano(inicio.bajad
   .pie-entrada {
     grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 24px;
+    flex-direction: column;
+    gap: 4px;
     font-family: var(--sans);
     font-size: 0.8rem;
   }

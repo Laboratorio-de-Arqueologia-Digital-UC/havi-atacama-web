@@ -4,6 +4,7 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { paginas, ruta, t, type Idioma } from '../lib/i18n';
 import { mdInline, textoPlano } from '../lib/markdown';
+import Licencia from '../components/Licencia.astro';
 
 interface Props {
   lang: Idioma;
@@ -120,6 +121,7 @@ const rutaOtro = ruta(otro, equivalente ?? (paginas.find((p) => p.clave === actu
             )
           }
         </p>
+        {actual === 'inicio' && <Licencia lang={lang} />}
       </div>
     </footer>
     <script is:inline>

@@ -1,0 +1,40 @@
+---
+// Licencia del contenido del sitio: CC BY-SA 4.0, con los íconos oficiales de Creative Commons.
+// Los íconos son decorativos (el texto ya nombra la licencia): alt vacío y aria-hidden.
+interface Props {
+  lang: 'es' | 'en';
+}
+const { lang } = Astro.props;
+const texto = { es: 'Esta obra está bajo una licencia', en: 'This work is licensed under' };
+const iconos = ['cc', 'by', 'sa'];
+---
+
+<p class="licencia" lang={lang}>
+  {texto[lang]}
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>
+  <span class="iconos">
+    {
+      iconos.map((i) => (
+        <img src={`https://mirrors.creativecommons.org/presskit/icons/${i}.svg`} alt="" aria-hidden="true" width="16" height="16" />
+      ))
+    }
+  </span>
+</p>
+
+<style>
+  .licencia {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.3em;
+  }
+  .iconos {
+    display: inline-flex;
+    gap: 0.2em;
+  }
+  .iconos img {
+    width: 1em;
+    height: 1em;
+  }
+</style>
