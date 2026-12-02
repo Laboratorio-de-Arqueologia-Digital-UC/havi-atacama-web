@@ -72,6 +72,8 @@ const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
       ok: t(lang, 'formOk'),
       error: t(lang, 'formError'),
       faltan: t(lang, 'formFaltan'),
+      activar: t(lang, 'formActivar'),
+      detalle: t(lang, 'formDetalle'),
     },
   }}
 >
@@ -95,6 +97,7 @@ const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
       const datos = Object.fromEntries(new FormData(form));
       if (datos._honey) return; // robot
       delete datos._next;
+      datos._url = location.href; // FormSubmit identifica el sitio por esta dirección
       boton.disabled = true;
       estado.textContent = textos.enviando;
       estado.dataset.tipo = '';
@@ -105,12 +108,24 @@ const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
           body: JSON.stringify(datos),
         });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+        if (!r.ok || String(j.success) === 'false') {
+          const motivo = j.message || `HTTP ${r.status}`;
+          console.error('FormSubmit:', r.status, j);
+          // Primer uso: FormSubmit guarda el mensaje y pide activar el formulario por correo.
+          if (/activat/i.test(motivo)) {
+            form.reset();
+            estado.textContent = textos.activar;
+            estado.dataset.tipo = 'aviso';
+            return;
+          }
+          throw new Error(motivo);
+        }
         form.reset();
         estado.textContent = textos.ok;
         estado.dataset.tipo = 'ok';
       } catch (err) {
-        estado.textContent = textos.error;
+        console.error('FormSubmit:', err);
+        estado.textContent = `${textos.error} ${textos.detalle}: ${err.message || err}`;
         estado.dataset.tipo = 'error';
       } finally {
         boton.disabled = false;
@@ -208,6 +223,10 @@ const motivos = ['colaboracion', 'datos', 'difusion', 'otro'] as const;
   }
   .estado[data-tipo='ok'] {
     color: var(--azul);
+    font-weight: 600;
+  }
+  .estado[data-tipo='aviso'] {
+    color: var(--hollin);
     font-weight: 600;
   }
   .estado[data-tipo='error'] {
