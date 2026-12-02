@@ -10,6 +10,7 @@ export const paginas = [
   { clave: 'hitos', ruta: 'hitos', es: 'Hitos', en: 'Milestones' },
   { clave: 'avances', ruta: 'avances', es: 'Avances', en: 'News' },
   { clave: 'recursos', ruta: 'recursos', es: 'Recursos', en: 'Resources' },
+  { clave: 'licencia', ruta: 'licencia', es: 'Licencia', en: 'License' },
   { clave: 'contacto', ruta: 'contacto', es: 'Contacto', en: 'Contact' },
 ] as const;
 

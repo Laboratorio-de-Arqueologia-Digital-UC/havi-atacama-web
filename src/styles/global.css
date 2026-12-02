@@ -194,3 +194,9 @@ a.externo::after {
   vertical-align: 0.2em;
   text-decoration: none;
 }
+
+/* Distintivo de licencia Creative Commons (88 × 31 px). */
+img[src*='mirrors.creativecommons.org/presskit/buttons'] {
+  width: 88px;
+  height: auto;
+}

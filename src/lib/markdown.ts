@@ -11,11 +11,13 @@ marked.use({
   renderer: {
     link({ href, title, tokens }) {
       const texto = this.parser.parseInline(tokens);
-      const externo = /^https?:\/\//.test(href);
+      // Una imagen enlazada (p. ej., el distintivo de la licencia) no lleva la flecha de enlace externo.
+      const soloImagen = /^\s*<img\b[^>]*>\s*$/.test(texto);
+      const externo = /^https?:\/\//.test(href) && !soloImagen;
       const t = title ? ` title="${title}"` : '';
       return externo
         ? `<a href="${href}"${t} class="externo" rel="noopener">${texto}</a>`
-        : `<a href="${href}"${t}>${texto}</a>`;
+        : `<a href="${href}"${t}${soloImagen && /^https?:/.test(href) ? ' rel="noopener"' : ''}>${texto}</a>`;
     },
   },
 });
