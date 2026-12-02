@@ -12,7 +12,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const sitio = (await getEntry('sitio', 'sitio'))!.data;
-const destino = sitio.correo.trim();
+// Tras activar el formulario, FormSubmit entrega un código que reemplaza al correo
+// (así la dirección no queda en el código de la página).
+const destino = sitio.formulario_id?.trim() || sitio.correo.trim();
 const accion = `https://formsubmit.co/${destino}`;
 const accionAjax = `https://formsubmit.co/ajax/${destino}`;
 const gracias = new URL(`${ruta(lang, 'contacto')}?enviado=1`, Astro.site).toString();

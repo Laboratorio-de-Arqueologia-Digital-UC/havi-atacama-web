@@ -98,6 +98,10 @@ const sitio = defineCollection({
   schema: z.object({
     nombre: texto,
     correo: z.string().email(),
+    formulario_id: z
+      .string()
+      .regex(/^[0-9a-f]{32}$/, 'El código de FormSubmit tiene 32 caracteres (0-9 y a-f)')
+      .optional(),
     financiamiento_es: texto,
     financiamiento_en: texto,
     instituciones: z.array(
