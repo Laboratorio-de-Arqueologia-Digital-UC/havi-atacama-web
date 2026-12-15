@@ -1,0 +1,29 @@
+titulo_es: El Morrocotudo cubre el proyecto
+titulo_en: El Morrocotudo covers the project
+fecha: 2026-12-10
+resumen_es: El diario de Arica presenta Motifs Across Media tras su lanzamiento en la Universidad de Tarapacá, con declaraciones de Francisca Gil-Ureta e Iván Sipiran.
+resumen_en: The Arica newspaper presents Motifs Across Media after its launch at Universidad de Tarapacá, with comments from Francisca Gil-Ureta and Iván Sipiran.
+cuerpo_es: |-
+  El 10 de diciembre de 2026, el diario ariqueño *El Morrocotudo* publicó la nota «¿Hablaban con dibujos? La IA buscará conexiones entre geoglifos y cerámicas antiguas de Arica», sobre el proyecto que el equipo presentó el 2 de diciembre en la Universidad de Tarapacá.
+
+  La nota describe un equipo de arqueología, ingeniería, física y ciencias de la computación de cuatro instituciones —CENIA, la Universidad de Tarapacá, la Pontificia Universidad Católica de Chile y la Universidad de Chile— que trabajará durante dos años con financiamiento del programa [Humanities and AI Virtual Institute (HAVI)](https://www.schmidtsciences.org/humanities-and-ai-virtual-institute/) de Schmidt Sciences, donde el proyecto fue una de las 19 iniciativas seleccionadas en el mundo.
+
+  El estudio se centra en los valles de Lluta, Azapa y Camarones durante el período Intermedio Tardío (1000–1400 d.C.) y se pregunta si sus habitantes compartían símbolos, identidades o formas de comunicación. Un modelo de inteligencia artificial buscará semejanzas entre las figuras de cerámicas, geoglifos y arte rupestre, y el equipo de arqueología interpretará su sentido. La meta del primer año es reunir más de 1.700 imágenes en un registro con criterios comunes, abierto a la comunidad académica.
+
+  Francisca Gil-Ureta, investigadora principal (CENIA), contó que en Arica el equipo se reunió por primera vez en persona y salió a terreno para ver los tres soportes en su contexto, «y no solo como una imagen en el computador». Iván Sipiran (CENIA y Universidad de Chile) señaló que el proyecto busca un impacto regional primero y, luego, abrir el patrimonio de Arica y Parinacota al resto de Chile y de la región. La nota destaca además el objetivo de fortalecer la investigación en inteligencia artificial en la UTA y dar visibilidad a las colecciones arqueológicas regionales.
+
+  [Lee la nota completa en El Morrocotudo](https://www.elmorrocotudo.cl/noticia/tecnologia/hablaban-con-dibujos-la-ia-buscara-conexiones-entre-geoglifos-y-ceramicas-antigua).
+cuerpo_en: |-
+  On 10 December 2026, the Arica newspaper *El Morrocotudo* published the article “¿Hablaban con dibujos? La IA buscará conexiones entre geoglifos y cerámicas antiguas de Arica” (Did they speak in drawings? AI will look for connections between ancient geoglyphs and ceramics from Arica), about the project the team presented on 2 December at Universidad de Tarapacá.
+
+  The article describes a team in archaeology, engineering, physics and computer science from four institutions —CENIA, Universidad de Tarapacá, Pontificia Universidad Católica de Chile and Universidad de Chile— that will work for two years with funding from Schmidt Sciences' [Humanities and AI Virtual Institute (HAVI)](https://www.schmidtsciences.org/humanities-and-ai-virtual-institute/) program, where the project was one of 19 initiatives selected worldwide.
+
+  The study focuses on the Lluta, Azapa and Camarones valleys during the Late Intermediate Period (AD 1000–1400) and asks whether their inhabitants shared symbols, identities or forms of communication. An artificial intelligence model will look for similarities among figures on ceramics, geoglyphs and rock art, and the archaeologists will interpret their meaning. The goal for the first year is to gather more than 1,700 images in a record built on common criteria and open to the academic community.
+
+  Principal investigator Francisca Gil-Ureta (CENIA) said that in Arica the whole team met in person for the first time and went into the field to see the three media in their geographic and cultural context, not just as images on a computer. Iván Sipiran (CENIA and Universidad de Chile) said the project seeks a regional impact first, and then to open the heritage of Arica and Parinacota to the rest of Chile and the region. The article also highlights the aim of strengthening artificial intelligence research at UTA and giving visibility to the region's archaeological collections.
+
+  [Read the full article in El Morrocotudo (in Spanish)](https://www.elmorrocotudo.cl/noticia/tecnologia/hablaban-con-dibujos-la-ia-buscara-conexiones-entre-geoglifos-y-ceramicas-antigua).
+imagen: ../../assets/media/deteccion_ceramica.jpg
+imagen_alt_es: Motivos de una vasija anotados a mano, a la izquierda, y detectados por el modelo, a la derecha
+imagen_alt_en: Motifs on a vessel annotated by hand, on the left, and detected by the model, on the right
+credito: Equipo HAVI Atacama
